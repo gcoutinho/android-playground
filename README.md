@@ -1,1 +1,43 @@
-# android-playground
+# Android Playground
+
+Small Compose samples for recapping Android topics. One Activity, one `:app` module, home list → sample.
+
+## Stack
+
+- Kotlin, Gradle Kotlin DSL, AGP 9.5 (built-in Kotlin)
+- Jetpack Compose + Material 3
+- `minSdk` 26 · `compileSdk` 37.2 · `targetSdk` 36 (stable platform target)
+- Application id / package root: `com.playground.android`
+
+## Open in Android Studio
+
+1. Android Studio Otter / recent stable with AGP 9.5 support
+2. **File → Open** this directory (the one with `settings.gradle.kts`)
+3. Let Gradle sync; install SDK Platform **37.2** if prompted
+4. Run the `app` configuration on an emulator or device (API 26+)
+
+JDK 17+ is required (Studio’s embedded JDK is fine).
+
+## Build from CLI
+
+```bash
+./gradlew :app:assembleDebug
+```
+
+Needs `ANDROID_HOME` / `ANDROID_SDK_ROOT` with platform `android-37.2` and Build-Tools 36+.
+
+## Add a topic
+
+Pattern used by **Compose state**:
+
+1. Package `com.playground.android.topics.<name>`
+2. Screen composable in that package
+3. Register a `Topic` in `Topics.all` (`topics/Topic.kt`)
+
+Navigation stays home → sample only (selection state in `PlaygroundApp`).
+
+## Topics
+
+| Topic | Package |
+| --- | --- |
+| Compose state | `com.playground.android.topics.composestate` |
