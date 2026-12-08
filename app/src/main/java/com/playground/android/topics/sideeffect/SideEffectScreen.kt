@@ -20,25 +20,25 @@ import com.playground.android.topics.common.commerce.sampleProducts
 import kotlinx.coroutines.delay
 
 /**
- * Interview point:
- * - SideEffect { }: runs after every successful composition — sync non-Compose objects
- *   (analytics, legacy callbacks). Not for suspending work. Do NOT write Compose state
- *   here or you can loop forever.
- * - rememberUpdatedState(x): always exposes the latest x inside a long-lived effect
- *   without restarting that effect when x changes.
+ * Ponto de entrevista:
+ * - SideEffect { }: roda após cada composition bem-sucedida — sincroniza objetos fora do Compose
+ *   (analytics, callbacks legados). Não é para trabalho suspenso. NÃO escreva Compose state
+ *   aqui ou pode entrar em loop infinito.
+ * - rememberUpdatedState(x): sempre expõe o x mais recente dentro de um effect de longa vida
+ *   sem reiniciar esse effect quando x muda.
  *
- * Commerce analogy: PDP analytics — sync last-viewed product id; heartbeat reads latest id.
+ * Analogia de commerce: analytics do PDP — sync do last-viewed product id; heartbeat lê o id atual.
  */
 @Composable
 fun SideEffectScreen() {
-    // Non-Compose analytics mirror (safe — not snapshot state).
+    // Espelho de analytics fora do Compose (seguro — não é snapshot state).
     val lastViewedMirror = remember { arrayOf("") }
     var reportedLastViewed by remember { mutableStateOf("—") }
     var productId by remember { mutableStateOf(sampleProducts[0].id) }
     var heartbeatSaw by remember { mutableStateOf("—") }
 
     SideEffect {
-        // Publish to the non-Compose world after apply; bumping snapshot state here would loop.
+        // Publica no mundo fora do Compose após o apply; mutar snapshot state aqui geraria loop.
         lastViewedMirror[0] = productId
     }
 
@@ -52,9 +52,9 @@ fun SideEffectScreen() {
     }
 
     TopicDemoScaffold(
-        description = "PDP analytics: SideEffect syncs last-viewed product id to an external " +
-            "mirror after each composition — not for Compose state. rememberUpdatedState lets " +
-            "a long-lived heartbeat read the latest product without restarting.",
+        description = "Analytics do PDP: SideEffect sincroniza o last-viewed product id em um " +
+            "espelho externo após cada composition — não use para Compose state. rememberUpdatedState " +
+            "permite que um heartbeat de longa vida leia o product atual sem reiniciar.",
     ) {
         Text(
             "viewing: ${findProduct(productId)?.name ?: productId}",

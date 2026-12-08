@@ -22,9 +22,9 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point: FocusRequester requests focus programmatically; ImeAction defines
- * keyboard action button; FocusManager.clearFocus() dismisses IME. Combine with
- * WindowInsets.ime for layout that avoids the keyboard.
+ * Ponto de entrevista: FocusRequester pede focus programaticamente; ImeAction define
+ * o botão de ação do teclado; FocusManager.clearFocus() dispensa o IME. Combine com
+ * WindowInsets.ime para layout que evita o teclado.
  */
 @Composable
 fun FocusImeScreen() {
@@ -33,9 +33,9 @@ fun FocusImeScreen() {
     var text by remember { mutableStateOf("") }
 
     TopicDemoScaffold(
-        description = "FocusRequester.requestFocus() opens the field + IME. " +
-            "ImeAction.Done + clearFocus() hides the keyboard. Interviewers often ask " +
-            "how to show/hide IME without the window pan fighting your insets.",
+        description = "FocusRequester.requestFocus() abre o field + IME. " +
+            "ImeAction.Done + clearFocus() esconde o teclado. Entrevistadores costumam perguntar " +
+            "como mostrar/esconder o IME sem o window pan brigar com seus insets.",
     ) {
         OutlinedTextField(
             value = text,

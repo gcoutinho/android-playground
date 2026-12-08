@@ -14,16 +14,16 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point: SubcomposeLayout can compose *some* children, measure them, then
- * compose others using that information (e.g. Scaffold slots, LazyList). Regular Layout
- * must know all children up front before measure.
+ * Ponto de entrevista: SubcomposeLayout pode compor *alguns* children, medi-los e depois
+ * compor outros usando essa informação (ex.: slots do Scaffold, LazyList). Layout regular
+ * precisa conhecer todos os children de antemão antes do measure.
  */
 @Composable
 fun SubcomposeLayoutScreen() {
     TopicDemoScaffold(
-        description = "This SubcomposeLayout measures a 'header' first, then composes a " +
-            "'body' whose min height depends on the header's measured height — something " +
-            "a single-pass Layout cannot do without intrinsic tricks.",
+        description = "Este SubcomposeLayout mede um 'header' primeiro e depois compõe um " +
+            "'body' cuja min height depende da height medida do header — algo que um " +
+            "Layout de um único pass não faz sem truques de intrinsic.",
     ) {
         SubcomposeLayout(modifier = Modifier.fillMaxWidth()) { constraints ->
             val headerPlaceables = subcompose("header") {

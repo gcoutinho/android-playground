@@ -22,11 +22,11 @@ private sealed interface CatalogRow {
 }
 
 /**
- * Interview point:
- * - key: stable identity so items keep state / scroll position when the list reorders.
- * - contentType: helps item reuse pools when multiple item layouts exist.
+ * Ponto de entrevista:
+ * - key: identity estável para items manterem state / scroll position quando a lista reordena.
+ * - contentType: ajuda pools de reuse quando existem vários layouts de item.
  *
- * Commerce analogy: catalog with category headers + product rows.
+ * Analogia de commerce: catalog com category headers + product rows.
  */
 @Composable
 fun LazyKeysScreen() {
@@ -43,8 +43,8 @@ fun LazyKeysScreen() {
 
     TopicDemoScaffold(
         description = "Product catalog: category headers + product rows. " +
-            "Pass key = stable id so Compose matches items across updates. " +
-            "contentType groups header vs product layouts for better recycling.",
+            "Passe key = id estável para o Compose casar items entre updates. " +
+            "contentType agrupa layouts de header vs product para melhor recycling.",
     ) {
         LazyColumn(
             modifier = Modifier

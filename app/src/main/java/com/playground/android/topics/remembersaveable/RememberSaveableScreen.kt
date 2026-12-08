@@ -16,24 +16,24 @@ import com.playground.android.topics.common.TopicDemoScaffold
 import com.playground.android.topics.common.commerce.sampleProducts
 
 /**
- * Interview point: both APIs keep state across recomposition.
- * Only [rememberSaveable] survives Activity recreation (rotation) via SavedStateRegistry.
- * Process death needs a Saver-compatible type (primitives/Bundles work out of the box).
+ * Ponto de entrevista: ambas as APIs mantêm state entre recompositions.
+ * Só [rememberSaveable] sobrevive à recreation da Activity (rotação) via SavedStateRegistry.
+ * Process death exige um tipo compatível com Saver (primitives/Bundles funcionam out of the box).
  *
- * Commerce analogy: cart line quantity — ephemeral UI qty vs qty that must survive rotation.
+ * Analogia de commerce: qty da linha do cart — qty efêmera de UI vs qty que deve sobreviver à rotação.
  */
 @Composable
 fun RememberSaveableScreen() {
     val product = sampleProducts.first()
-    // Survives recomposition only — lost on config change (like a draft qty not yet persisted).
+    // Sobrevive só à recomposition — perdido em config change (como draft qty ainda não persistida).
     var rememberQty by remember { mutableIntStateOf(1) }
-    // Survives recomposition + config change (and process death for Int).
+    // Sobrevive à recomposition + config change (e process death para Int).
     var saveableQty by rememberSaveable { mutableIntStateOf(1) }
 
     TopicDemoScaffold(
-        description = "Cart qty for ${product.name}. remember keeps qty across recompositions " +
-            "in the same Activity instance. rememberSaveable also restores after rotation / " +
-            "process death. Rotate the device and compare the two steppers.",
+        description = "Qty do cart para ${product.name}. remember mantém a qty entre recompositions " +
+            "na mesma instância da Activity. rememberSaveable também restaura após rotação / " +
+            "process death. Gire o device e compare os dois steppers.",
     ) {
         Text(
             "remember qty = $rememberQty",

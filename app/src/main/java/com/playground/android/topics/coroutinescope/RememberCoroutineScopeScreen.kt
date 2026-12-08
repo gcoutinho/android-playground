@@ -20,12 +20,12 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Interview point: rememberCoroutineScope() returns a CoroutineScope cancelled when
- * this call leaves the composition. Use it to launch from *event callbacks*
- * (onClick), not during composition. Prefer LaunchedEffect for work that should
- * start automatically when entering composition / keys change.
+ * Ponto de entrevista: rememberCoroutineScope() retorna um CoroutineScope cancelado quando
+ * esta chamada sai da composition. Use para launch a partir de *event callbacks*
+ * (onClick), não durante a composition. Prefira LaunchedEffect para trabalho que deve
+ * começar automaticamente ao entrar na composition / quando keys mudam.
  *
- * Commerce analogy: Add to cart — show snackbar from the button click scope.
+ * Analogia de commerce: Add to cart — mostrar snackbar a partir do scope do click do botão.
  */
 @Composable
 fun RememberCoroutineScopeScreen() {
@@ -35,9 +35,9 @@ fun RememberCoroutineScopeScreen() {
     var status by remember { mutableStateOf("idle") }
 
     TopicDemoScaffold(
-        description = "Add to cart uses rememberCoroutineScope from onClick. Tap Add: a short " +
-            "job runs then shows a snackbar. Navigate Back while it runs — the job is " +
-            "cancelled with the scope.",
+        description = "Add to cart usa rememberCoroutineScope a partir do onClick. Toque Add: um " +
+            "job curto roda e depois mostra um snackbar. Navegue Voltar enquanto roda — o job é " +
+            "cancelado junto com o scope.",
     ) {
         Text(
             "${product.name}",
@@ -47,7 +47,7 @@ fun RememberCoroutineScopeScreen() {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
                 onClick = {
-                    // Event-driven launch — correct use of rememberCoroutineScope.
+                    // Launch dirigido a evento — uso correto de rememberCoroutineScope.
                     scope.launch {
                         status = "adding…"
                         delay(800)

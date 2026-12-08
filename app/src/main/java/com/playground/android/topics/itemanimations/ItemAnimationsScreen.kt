@@ -22,9 +22,9 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point: Modifier.animateItem() (foundation) animates item placement /
- * appearance / disappearance in Lazy lists when the dataset changes. Keys are required
- * so Compose knows which item moved vs was inserted.
+ * Ponto de entrevista: Modifier.animateItem() (foundation) anima placement /
+ * appearance / disappearance de items em Lazy lists quando o dataset muda. Keys são obrigatórias
+ * para o Compose saber qual item moveu vs foi inserido.
  */
 @Composable
 fun ItemAnimationsScreen() {
@@ -32,9 +32,9 @@ fun ItemAnimationsScreen() {
     var next by remember { mutableIntStateOf(1) }
 
     TopicDemoScaffold(
-        description = "Lazy items with Modifier.animateItem() animate inserts, removals, " +
-            "and moves. Stable keys are mandatory. Add / shuffle / remove to see placement " +
-            "animation.",
+        description = "Lazy items com Modifier.animateItem() animam inserts, removals " +
+            "e moves. Keys estáveis são obrigatórias. Add / shuffle / remove para ver a " +
+            "placement animation.",
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(

@@ -19,9 +19,9 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point: edge-to-edge draws behind system bars; you must pad/consume insets.
- * Scaffold handles many cases; raw WindowInsets.statusBars / navigationBars for custom UI.
- * MainActivity already calls enableEdgeToEdge().
+ * Ponto de entrevista: edge-to-edge desenha atrás das system bars; você deve pad/consumir insets.
+ * Scaffold cobre muitos casos; WindowInsets.statusBars / navigationBars crus para UI custom.
+ * MainActivity já chama enableEdgeToEdge().
  */
 @Composable
 fun WindowInsetsScreen() {
@@ -30,9 +30,9 @@ fun WindowInsetsScreen() {
     val navPx = WindowInsets.navigationBars.getBottom(density)
 
     TopicDemoScaffold(
-        description = "App uses enableEdgeToEdge(). statusBars/navigationBars inset sizes " +
-            "are shown below. statusBarsPadding() / windowInsetsPadding push content out " +
-            "of the system bars. Prefer Scaffold contentWindowInsets when using Material.",
+        description = "O app usa enableEdgeToEdge(). Os sizes de inset de statusBars/navigationBars " +
+            "aparecem abaixo. statusBarsPadding() / windowInsetsPadding empurram o content para fora " +
+            "das system bars. Prefira Scaffold contentWindowInsets ao usar Material.",
     ) {
         Text(
             "statusBars top = ${statusPx}px · navigationBars bottom = ${navPx}px",

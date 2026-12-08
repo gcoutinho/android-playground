@@ -18,21 +18,21 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point (instrumentation / JVM Compose tests):
- * - createComposeRule() / createAndroidComposeRule() host content under test.
+ * Ponto de entrevista (instrumentation / testes JVM Compose):
+ * - createComposeRule() / createAndroidComposeRule() hospedam o content sob teste.
  * - onNodeWithTag / onNodeWithText + assertIsDisplayed / performClick.
- * - waitForIdle() / waitUntil { } for recomposition & animations.
- * - Prefer semantics (testTag, contentDescription) over digging into internals.
- * This screen is a demo of the semantics surface — not a running test harness.
+ * - waitForIdle() / waitUntil { } para recomposition & animations.
+ * - Prefira semantics (testTag, contentDescription) a cavar internals.
+ * Esta screen é um demo da superfície de semantics — não um test harness em execução.
  */
 @Composable
 fun TestingComposeScreen() {
     var count by remember { mutableIntStateOf(0) }
 
     TopicDemoScaffold(
-        description = "Compose UI tests find nodes via semantics. testTag(\"counter\") " +
-            "and contentDescription power onNodeWithTag / onNodeWithContentDescription. " +
-            "In tests: composeRule.setContent { … }; onNodeWithTag(\"inc\").performClick(); " +
+        description = "Testes de Compose UI encontram nodes via semantics. testTag(\"counter\") " +
+            "e contentDescription alimentam onNodeWithTag / onNodeWithContentDescription. " +
+            "Nos testes: composeRule.setContent { … }; onNodeWithTag(\"inc\").performClick(); " +
             "onNodeWithTag(\"counter\").assertTextEquals(…); waitForIdle().",
     ) {
         Text(

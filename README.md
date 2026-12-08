@@ -1,43 +1,43 @@
 # Android Playground
 
-Small Compose samples for recapping Android topics. One Activity, one `:app` module, home list → sample.
+Samples pequenos de Compose para recapitular topics de Android. Uma Activity, um módulo `:app`, lista home → sample.
 
 ## Stack
 
-- Kotlin, Gradle Kotlin DSL, AGP 9.5 (built-in Kotlin)
+- Kotlin, Gradle Kotlin DSL, AGP 9.5 (Kotlin built-in)
 - Jetpack Compose + Material 3
-- `minSdk` 26 · `compileSdk` 37.2 · `targetSdk` 36 (stable platform target)
+- `minSdk` 26 · `compileSdk` 37.2 · `targetSdk` 36 (target de platform estável)
 - Application id / package root: `com.playground.android`
 
-## Open in Android Studio
+## Abrir no Android Studio
 
-1. Android Studio Otter / recent stable with AGP 9.5 support
-2. **File → Open** this directory (the one with `settings.gradle.kts`)
-3. Let Gradle sync; install SDK Platform **37.2** if prompted
-4. Run the `app` configuration on an emulator or device (API 26+)
+1. Android Studio Otter / stable recente com suporte a AGP 9.5
+2. **File → Open** neste diretório (o que tem `settings.gradle.kts`)
+3. Deixe o Gradle sync; instale SDK Platform **37.2** se pedido
+4. Rode a configuração `app` em um emulator ou device (API 26+)
 
-JDK 17+ is required (Studio’s embedded JDK is fine).
+JDK 17+ é necessário (o JDK embutido do Studio serve).
 
-## Build from CLI
+## Build pela CLI
 
 ```bash
 ./gradlew :app:assembleDebug
 ```
 
-Needs `ANDROID_HOME` / `ANDROID_SDK_ROOT` with platform `android-37.2` and Build-Tools 36+.
+Precisa de `ANDROID_HOME` / `ANDROID_SDK_ROOT` com platform `android-37.2` e Build-Tools 36+.
 
-## Add a topic
+## Adicionar um topic
 
-Pattern used by **Compose state**:
+Padrão usado por **Compose state**:
 
 1. Package `com.playground.android.topics.<name>`
-2. Screen composable in that package
-3. Register a `Topic` in `Topics.all` (`topics/Topic.kt`)
+2. Screen composable nesse package
+3. Registrar um `Topic` em `Topics.all` (`topics/Topic.kt`)
 
-Navigation stays home → sample only (selection state in `PlaygroundApp`).
+A navigation continua só home → sample (selection state em `PlaygroundApp`).
 
 ## Topics
 
-All entries in `Topics.all` (`topics/Topic.kt`) mirror `doc/topics.txt`. Home list in `PlaygroundApp` → sample screen with on-screen description + commented demo.
+Todas as entradas em `Topics.all` (`topics/Topic.kt`) espelham `doc/topics.txt`. Lista home em `PlaygroundApp` → sample screen com description na tela + demo comentado.
 
-A **priority subset** of demos uses small commerce toys (product list, PDP, cart qty) instead of counters so the same Compose concepts map to real-world cases. Shared fake catalog: `topics/common/commerce/`. Structure is unchanged — still one concept per screen, not a mini shop app.
+Um **subconjunto prioritário** de demos usa toys pequenos de commerce (product list, PDP, cart qty) em vez de counters, para os mesmos conceitos de Compose mapearem a casos reais. Catálogo fake compartilhado: `topics/common/commerce/`. A estrutura não muda — ainda um conceito por screen, não um mini app de loja.

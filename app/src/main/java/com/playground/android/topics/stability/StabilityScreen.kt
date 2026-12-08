@@ -16,10 +16,10 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point: Compose compiler skips a composable if parameters are equal and stable.
- * - @Immutable: all properties immutable after construction.
- * - @Stable: public API promises that equals/observable changes notify snapshot readers.
- * Unstable params (e.g. var in a class, List without Immutable) force recomposition.
+ * Ponto de entrevista: o compiler do Compose faz skip de um composable se os parameters forem iguais e stable.
+ * - @Immutable: todas as properties imutáveis após a construction.
+ * - @Stable: a API pública promete que mudanças equals/observáveis notificam snapshot readers.
+ * Params unstable (ex.: var em uma class, List sem Immutable) forçam recomposition.
  */
 @Immutable
 private data class ImmutableUser(val name: String)
@@ -41,9 +41,9 @@ fun StabilityScreen() {
     val counter = remember { StableCounter() }
 
     TopicDemoScaffold(
-        description = "@Immutable data and @Stable types help the compiler skip children " +
-            "when inputs did not change. Parent tick recomposes this scope; ChildWithImmutable " +
-            "can be skipped if [user] is unchanged. StableCounter mutates via Snapshot state.",
+        description = "Dados @Immutable e tipos @Stable ajudam o compiler a fazer skip de children " +
+            "quando os inputs não mudaram. Parent tick recompõe este scope; ChildWithImmutable " +
+            "pode ser skipped se [user] não mudou. StableCounter muta via Snapshot state.",
     ) {
         Text("parentTick = $parentTick", style = MaterialTheme.typography.titleMedium)
         ChildWithImmutable(user = user)

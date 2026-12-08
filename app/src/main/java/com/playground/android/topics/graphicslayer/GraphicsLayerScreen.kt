@@ -20,18 +20,18 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point:
- * - graphicsLayer { }: transform/alpha/clip in the draw layer without changing layout size.
- * - drawWithContent { }: custom draw around/instead of child content (overlays, fades).
+ * Ponto de entrevista:
+ * - graphicsLayer { }: transform/alpha/clip na draw layer sem mudar o layout size.
+ * - drawWithContent { }: draw custom em torno/no lugar do content filho (overlays, fades).
  */
 @Composable
 fun GraphicsLayerScreen() {
     var rotation by remember { mutableFloatStateOf(0f) }
 
     TopicDemoScaffold(
-        description = "graphicsLayer rotates/scales without a new measure pass — layout " +
-            "bounds stay the same. drawWithContent draws a border after the child. " +
-            "Tap to rotate.",
+        description = "graphicsLayer rotaciona/escala sem um novo measure pass — os " +
+            "bounds de layout ficam iguais. drawWithContent desenha uma borda depois do child. " +
+            "Toque para rotacionar.",
     ) {
         Box(
             modifier = Modifier

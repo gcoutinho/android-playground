@@ -14,16 +14,16 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point: Modifiers are applied left-to-right / outer-to-inner for layout.
- * padding → background paints inside the padding; background → padding paints under it.
- * Order changes size, hit-testing, and drawing.
+ * Ponto de entrevista: Modifiers são aplicados da esquerda para a direita / de fora para dentro no layout.
+ * padding → background pinta dentro do padding; background → padding pinta por baixo.
+ * A ordem muda size, hit-testing e drawing.
  */
 @Composable
 fun ModifierOrderScreen() {
     TopicDemoScaffold(
-        description = "Modifier chain order matters. Top: padding then background " +
-            "(colored area is content-sized). Bottom: background then padding " +
-            "(color fills the padded outer size). Same modifiers, different visuals.",
+        description = "A ordem da cadeia de Modifier importa. Em cima: padding depois background " +
+            "(área colorida no tamanho do content). Embaixo: background depois padding " +
+            "(cor preenche o size externo com padding). Mesmos modifiers, visuais diferentes.",
     ) {
         Text("padding → background", style = MaterialTheme.typography.labelLarge)
         Box(

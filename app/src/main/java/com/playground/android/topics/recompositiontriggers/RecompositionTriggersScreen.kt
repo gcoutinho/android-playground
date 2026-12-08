@@ -15,9 +15,9 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point: reading State during composition subscribes that scope.
- * Writing through the setter invalidates those readers → recomposition.
- * Code that never reads the state will not recompose when it changes.
+ * Ponto de entrevista: ler State durante a composition inscreve aquele scope.
+ * Escrever pelo setter invalida esses readers → recomposition.
+ * Código que nunca lê o state não recompõe quando ele muda.
  */
 @Composable
 fun RecompositionTriggersScreen() {
@@ -25,13 +25,13 @@ fun RecompositionTriggersScreen() {
     var other by remember { mutableIntStateOf(0) }
 
     TopicDemoScaffold(
-        description = "A composable recomposes when State it read during the last composition " +
-            "changes. Increment count: only readers of count update. Increment other: only " +
-            "readers of other update. Non-readers stay put.",
+        description = "Um composable recompõe quando o State que ele leu na última composition " +
+            "muda. Incrementar count: só readers de count atualizam. Incrementar other: só " +
+            "readers de other atualizam. Quem não lê permanece estável.",
     ) {
-        // This Text read `count` → subscribed to count
+        // Este Text leu `count` → inscrito em count
         CountReader(count = count)
-        // Sibling never reads count → does not recompose when count changes
+        // Sibling nunca lê count → não recompõe quando count muda
         StaticLabel()
         OtherReader(other = other)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -53,7 +53,7 @@ private fun OtherReader(other: Int) {
 
 @Composable
 private fun StaticLabel() {
-    // No State reads here — stable across count/other changes unless parent invalidates us.
+    // Sem reads de State aqui — estável entre mudanças de count/other, salvo se o parent invalidar.
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
             "StaticLabel — no state read",

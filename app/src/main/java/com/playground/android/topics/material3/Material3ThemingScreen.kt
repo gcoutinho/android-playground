@@ -17,9 +17,9 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point: MaterialTheme provides ColorScheme + Typography + Shapes via
- * CompositionLocals. Dynamic color (Android 12+) builds a scheme from the wallpaper;
- * fall back to static light/dark schemes. Prefer theme tokens over hard-coded colors.
+ * Ponto de entrevista: MaterialTheme fornece ColorScheme + Typography + Shapes via
+ * CompositionLocals. Dynamic color (Android 12+) monta um scheme a partir do wallpaper;
+ * faça fallback para schemes light/dark estáticos. Prefira tokens de theme a cores hard-coded.
  */
 @Composable
 fun Material3ThemingScreen() {
@@ -31,9 +31,9 @@ fun Material3ThemingScreen() {
     }
 
     TopicDemoScaffold(
-        description = "Nested MaterialTheme overrides ColorScheme for descendants. " +
-            "Toggle light/dark local scheme — Text/Button pick up primary via tokens, " +
-            "not raw hex in call sites.",
+        description = "MaterialTheme aninhado sobrescreve ColorScheme para descendentes. " +
+            "Alterne o scheme local light/dark — Text/Button pegam primary via tokens, " +
+            "não hex cru nos call sites.",
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { dark = !dark }) {

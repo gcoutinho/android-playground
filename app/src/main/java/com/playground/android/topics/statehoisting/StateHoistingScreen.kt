@@ -17,20 +17,20 @@ import com.playground.android.topics.common.commerce.formatPrice
 import com.playground.android.topics.common.commerce.sampleProducts
 
 /**
- * Interview point: hoist state to the lowest common ancestor that needs to read/write it.
- * Children become stateless: value + event callbacks. Enables reuse, testing, and UDF.
+ * Ponto de entrevista: faça hoist do state para o menor ancestral comum que precisa ler/escrever.
+ * Filhos ficam stateless: value + event callbacks. Habilita reuso, testes e UDF.
  *
- * Commerce analogy: cart owns qty; ProductQtyRow is a reusable stateless stepper.
+ * Analogia de commerce: cart possui qty; ProductQtyRow é um stepper stateless reutilizável.
  */
 @Composable
 fun StateHoistingScreen() {
     val product = sampleProducts[2] // Ceramic Mug
-    // Owner of the state — the hoist site (cart / parent screen).
+    // Dono do state — o hoist site (cart / parent screen).
     var qty by remember { mutableIntStateOf(1) }
 
     TopicDemoScaffold(
-        description = "Cart owns qty for ${product.name}. ProductQtyRow is stateless: " +
-            "it only reads qty and sends +/− events. Unidirectional: state down, events up.",
+        description = "O cart possui a qty de ${product.name}. ProductQtyRow é stateless: " +
+            "só lê qty e envia events +/−. Unidirecional: state down, events up.",
     ) {
         Text(
             "${product.name} · ${product.formatPrice()}",

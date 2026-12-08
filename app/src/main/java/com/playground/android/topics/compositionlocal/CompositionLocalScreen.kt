@@ -16,23 +16,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
-// compositionLocalOf: consumers recompose when the provided value changes.
-// staticCompositionLocalOf: for rarely changing values (theme); fewer invalidations.
+// compositionLocalOf: consumers recompoem quando o valor fornecido muda.
+// staticCompositionLocalOf: para valores que mudam pouco (theme); menos invalidations.
 private val LocalUserName = compositionLocalOf { "guest" }
 
 /**
- * Interview point: CompositionLocals pass implicit values down the tree without
- * parameter plumbing. Prefer explicit params for app business data; Locals for
- * theme/spacing/navigator-style ambient concerns.
+ * Ponto de entrevista: CompositionLocals passam valores implícitos pela tree sem
+ * encadear parameters. Prefira params explícitos para dados de negócio; Locals para
+ * concerns ambient de theme/spacing/navigator.
  */
 @Composable
 fun CompositionLocalScreen() {
     var name by remember { mutableStateOf("Alex") }
 
     TopicDemoScaffold(
-        description = "CompositionLocalProvider sets an ambient value. Descendants " +
-            "call LocalX.current. Changing the provided value recomposes consumers " +
-            "(compositionLocalOf). Toggle the name to see Child update without props.",
+        description = "CompositionLocalProvider define um valor ambient. Descendentes " +
+            "chamam LocalX.current. Mudar o valor fornecido recompõe consumers " +
+            "(compositionLocalOf). Alterne o name para ver Child atualizar sem props.",
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { name = if (name == "Alex") "Sam" else "Alex" }) {
@@ -42,7 +42,7 @@ fun CompositionLocalScreen() {
         CompositionLocalProvider(LocalUserName provides name) {
             Child()
         }
-        // Outside provider → default "guest"
+        // Fora do provider → default "guest"
         Text(
             "Outside provider: ${LocalUserName.current}",
             style = MaterialTheme.typography.bodyMedium,

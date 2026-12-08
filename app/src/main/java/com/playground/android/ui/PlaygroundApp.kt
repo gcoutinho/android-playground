@@ -89,7 +89,7 @@ private fun TopicHost(
                 title = { Text(topic.title) },
                 navigationIcon = {
                     TextButton(onClick = onBack) {
-                        Text("Back")
+                        Text("Voltar")
                     }
                 },
             )

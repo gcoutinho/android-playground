@@ -1,33 +1,33 @@
-# Study topics backlog
-# One topic per line. Add notes after " — " if useful.
+# Backlog de topics de estudo
+# Um topic por linha. Adicione notas após " — " se for útil.
 
-remember vs rememberSaveable — slot state vs config-change / process survival
-mutableStateOf vs mutableIntStateOf — boxed State vs primitive SnapshotMutable*State
-recomposition triggers — what reads subscribe and what writes schedule work
-derivedStateOf — derived reads without recomposing parents on every source change
-LaunchedEffect vs DisposableEffect — coroutine side effects vs cleanup on leave
-SideEffect vs rememberUpdatedLambda — non-Compose writes and latest lambda capture
-rememberCoroutineScope — scoped launch from event handlers, cancelled with leaving composition
-snapshotFlow — bridge Compose state reads into a Flow
-CompositionLocal — implicit ambient values and when providers recomposes consumers
-Modifier order — measure/layout/draw chain and why order changes behavior
-intrinsic measurements — min/max width/height without a full measure pass
-LazyColumn keys & contentType — identity, recycling, and scroll restoration
-item animations — AnimateItem / LazyList item placement animation basics
-state hoisting — who owns state and why unidirectional data flow
-stateless vs stateful composables — API design for reusable UI
-stability & skippability — @Stable / @Immutable and when Compose skips
-@Composable vs regular functions — call sites, restart groups, and slot table
-phases of Compose — composition, layout, drawing (and when each runs)
-recomposition scope — smallest restartable group that invalidated
-keys in composition — key() for identity when the tree structure changes
-SubcomposeLayout — measure children after using their constraints/size
-graphicsLayer & drawWithContent — transform/clip without extra layout
-PointerInput & gestures — detectTapGestures, drag, and gesture arena
+remember vs rememberSaveable — slot state vs sobrevivência a config-change / process death
+mutableStateOf vs mutableIntStateOf — State boxed vs SnapshotMutable*State primitivo
+recomposition triggers — quais reads se inscrevem e quais writes agendam trabalho
+derivedStateOf — derived reads sem recompor parents a cada mudança da source
+LaunchedEffect vs DisposableEffect — coroutine side effects vs cleanup ao sair
+SideEffect vs rememberUpdatedLambda — writes fora do Compose e captura do lambda mais recente
+rememberCoroutineScope — launch scoped a partir de event handlers, cancelado ao sair da composition
+snapshotFlow — ponte de Compose state reads para um Flow
+CompositionLocal — valores ambient implícitos e quando providers recompoem consumers
+Modifier order — cadeia measure/layout/draw e por que a ordem muda o comportamento
+intrinsic measurements — min/max width/height sem um measure pass completo
+LazyColumn keys & contentType — identity, recycling e scroll restoration
+item animations — básicos de AnimateItem / LazyList item placement animation
+state hoisting — quem possui o state e por que unidirectional data flow
+stateless vs stateful composables — design de API para UI reutilizável
+stability & skippability — @Stable / @Immutable e quando o Compose faz skip
+@Composable vs regular functions — call sites, restart groups e slot table
+phases of Compose — composition, layout, drawing (e quando cada um roda)
+recomposition scope — menor restartable group que foi invalidado
+keys in composition — key() para identity quando a estrutura da tree muda
+SubcomposeLayout — measure children depois de usar constraints/size deles
+graphicsLayer & drawWithContent — transform/clip sem layout extra
+PointerInput & gestures — detectTapGestures, drag e gesture arena
 focus & soft keyboard — FocusRequester, ImeAction, WindowInsets
-WindowInsets / edge-to-edge — consuming system bars in Scaffold and custom layouts
-Material 3 theming — ColorScheme, Typography, and dynamic color
-Navigation Compose — NavHost, typed routes, back stack, and saved state
+WindowInsets / edge-to-edge — consumir system bars em Scaffold e layouts custom
+Material 3 theming — ColorScheme, Typography e dynamic color
+Navigation Compose — NavHost, typed routes, back stack e saved state
 ViewModel + Compose — viewModel(), collectAsStateWithLifecycle, UI state
-UDF with Compose — StateFlow/UiState, events, and one-shot effects (Channel/SharedFlow)
+UDF with Compose — StateFlow/UiState, events e one-shot effects (Channel/SharedFlow)
 testing Compose — createComposeRule, semantics, waitForIdle, actions

@@ -15,16 +15,16 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point: recomposition is scoped to the nearest restartable group that read
- * the changed state — typically a @Composable function. Extracting children limits
- * how much of the tree reruns. Reading state in a wide parent invalidates that parent.
+ * Ponto de entrevista: recomposition é scoped ao restartable group mais próximo que leu
+ * o state alterado — tipicamente uma function @Composable. Extrair children limita
+ * quanto da tree roda de novo. Ler state em um parent amplo invalida esse parent.
  */
 @Composable
 fun RecompositionScopeScreen() {
     TopicDemoScaffold(
-        description = "State is owned inside EagerParent vs IsolatedChild. " +
-            "Incrementing isolated state should only restart IsolatedChild's group, " +
-            "not the sibling. (Use the Layout Inspector / recompose counts in real debugging.)",
+        description = "State fica dentro de EagerParent vs IsolatedChild. " +
+            "Incrementar o state isolado deve reiniciar só o group de IsolatedChild, " +
+            "não o sibling. (Use Layout Inspector / contagens de recompose no debug real.)",
     ) {
         EagerParent()
         IsolatedChild()
@@ -36,7 +36,7 @@ private fun EagerParent() {
     var parentCount by remember { mutableIntStateOf(0) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("parentCount = $parentCount", style = MaterialTheme.typography.titleMedium)
-        // Reading parentCount here means this whole EagerParent restarts on change.
+        // Ler parentCount aqui significa que o EagerParent inteiro reinicia na mudança.
         Text("sibling under parent", style = MaterialTheme.typography.bodyMedium)
         Button(onClick = { parentCount++ }) { Text("Inc parent") }
     }

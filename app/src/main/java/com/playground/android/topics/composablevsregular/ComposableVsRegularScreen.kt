@@ -6,19 +6,19 @@ import androidx.compose.runtime.Composable
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point: @Composable functions may only be called from other composables
- * (or setContent). They participate in the slot table / restart groups. Regular
- * functions are plain Kotlin — fine for pure logic, formatting, and non-UI helpers.
- * Calling a composable from a regular function is a compiler error.
+ * Ponto de entrevista: functions @Composable só podem ser chamadas de outros composables
+ * (ou setContent). Elas participam da slot table / restart groups. Functions
+ * regulares são Kotlin puro — ok para lógica pura, formatting e helpers sem UI.
+ * Chamar um composable de uma function regular é erro de compiler.
  */
 @Composable
 fun ComposableVsRegularScreen() {
-    val label = formatCount(3) // regular OK anywhere
+    val label = formatCount(3) // regular OK em qualquer lugar
 
     TopicDemoScaffold(
-        description = "@Composable = UI builder with a call position in the composition. " +
-            "Regular functions hold logic with no slot identity. Use composables for UI; " +
-            "use regular functions for pure transforms (like formatCount below).",
+        description = "@Composable = construtor de UI com posição de call na composition. " +
+            "Functions regulares guardam lógica sem identity de slot. Use composables para UI; " +
+            "use functions regulares para transforms puros (como formatCount abaixo).",
     ) {
         Greeting(name = "Compose")
         Text(label, style = MaterialTheme.typography.bodyLarge)
@@ -27,9 +27,9 @@ fun ComposableVsRegularScreen() {
 
 @Composable
 private fun Greeting(name: String) {
-    // Restart group: can recompose independently when its inputs change.
+    // Restart group: pode recompor de forma independente quando seus inputs mudam.
     Text("Hello, $name", style = MaterialTheme.typography.headlineSmall)
 }
 
-/** Pure helper — not a composable; no composition identity. */
+/** Helper puro — não é composable; sem identity de composition. */
 private fun formatCount(n: Int): String = "formatCount($n) → ${n * 10}"

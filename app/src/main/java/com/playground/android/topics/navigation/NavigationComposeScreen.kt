@@ -26,21 +26,21 @@ import com.playground.android.topics.common.commerce.formatPrice
 import com.playground.android.topics.common.commerce.sampleProducts
 
 /**
- * Interview point: NavHost + rememberNavController own the back stack. Routes can be
- * strings or type-safe (@Serializable). Arguments restore with saved state; system Back
- * pops the graph. Nested inside this topic — the playground Back still exits the topic.
+ * Ponto de entrevista: NavHost + rememberNavController possuem o back stack. Routes podem ser
+ * strings ou type-safe (@Serializable). Arguments restauram com saved state; Back do sistema
+ * faz pop do graph. Aninhado neste topic — o Voltar do playground ainda sai do topic.
  *
- * Commerce analogy: Catalog → Product detail → Cart.
+ * Analogia de commerce: Catalog → Product detail → Cart.
  */
 @Composable
 fun NavigationComposeScreen() {
     TopicDemoScaffold(
         description = "Mini shop NavHost: Catalog → Product detail → Cart. " +
-            "Detail takes a productId arg; Pop walks the back stack. " +
-            "Interview topics: nested graphs, SavedStateHandle, launchSingleTop.",
+            "Detail recebe um arg productId; Pop percorre o back stack. " +
+            "Topics de entrevista: nested graphs, SavedStateHandle, launchSingleTop.",
     ) {
         val navController = rememberNavController()
-        // Local cart count for this mini graph only (not shared across topics).
+        // Contagem local do cart só neste mini graph (não compartilhada entre topics).
         var cartCount by remember { mutableIntStateOf(0) }
 
         NavHost(

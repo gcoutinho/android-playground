@@ -16,24 +16,24 @@ import com.playground.android.topics.common.TopicDemoScaffold
 import com.playground.android.topics.common.commerce.sampleProducts
 
 /**
- * Interview point: mutableStateOf boxes the value (allocation for primitives).
- * Prefer mutableIntStateOf / mutableLongStateOf / mutableFloatStateOf / mutableDoubleStateOf
- * for hot primitive state to avoid boxing in the snapshot system.
+ * Ponto de entrevista: mutableStateOf faz boxing do valor (alocação para primitives).
+ * Prefira mutableIntStateOf / mutableLongStateOf / mutableFloatStateOf / mutableDoubleStateOf
+ * para state primitivo quente, evitando boxing no snapshot system.
  *
- * Commerce analogy: cart line quantity is a hot Int path — prefer mutableIntStateOf.
+ * Analogia de commerce: qty da linha do cart é um path Int quente — prefira mutableIntStateOf.
  */
 @Composable
 fun MutableStateScreen() {
     val product = sampleProducts.first()
-    // Boxed Int inside SnapshotMutableState
+    // Int boxed dentro de SnapshotMutableState
     var boxedQty by remember { mutableStateOf(1) }
-    // Primitive SnapshotMutableIntState — no boxing on read/write
+    // SnapshotMutableIntState primitivo — sem boxing em read/write
     var primitiveQty by remember { mutableIntStateOf(1) }
 
     TopicDemoScaffold(
-        description = "Cart qty for ${product.name}. mutableStateOf(1) stores an Int as a " +
-            "boxed value. mutableIntStateOf(1) uses a primitive SnapshotMutableIntState. " +
-            "Behavior is the same; prefer primitive APIs for qty steppers and similar hot paths.",
+        description = "Qty do cart para ${product.name}. mutableStateOf(1) guarda um Int como " +
+            "valor boxed. mutableIntStateOf(1) usa um SnapshotMutableIntState primitivo. " +
+            "O comportamento é o mesmo; prefira as APIs primitivas para steppers de qty e paths quentes.",
     ) {
         Text(
             "mutableStateOf qty = $boxedQty",

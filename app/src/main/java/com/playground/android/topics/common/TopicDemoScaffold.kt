@@ -17,8 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 /**
- * Shared chrome for topic samples: on-screen description + scrollable demo body.
- * Prefer short interview-facing copy in [description]; put deeper notes in code comments.
+ * Chrome compartilhado dos samples: description na tela + corpo do demo com scroll.
+ * Prefira texto curto orientado a entrevista em [description]; detalhes ficam nos comentários.
  */
 @Composable
 fun TopicDemoScaffold(

@@ -20,12 +20,12 @@ import com.playground.android.topics.common.commerce.sampleProducts
 import kotlinx.coroutines.delay
 
 /**
- * Interview point:
- * - LaunchedEffect(key): starts a coroutine when entering composition / when key changes;
- *   cancelled when leaving or key changes.
- * - DisposableEffect(key): for non-coroutine resources; must return onDispose { }.
+ * Ponto de entrevista:
+ * - LaunchedEffect(key): inicia uma coroutine ao entrar na composition / quando a key muda;
+ *   cancelada ao sair ou quando a key muda.
+ * - DisposableEffect(key): para recursos sem coroutine; deve retornar onDispose { }.
  *
- * Commerce analogy: PDP — load product when productId changes; clean up when leaving PDP.
+ * Analogia de commerce: PDP — carregar product quando productId muda; limpar ao sair do PDP.
  */
 @Composable
 fun EffectsScreen() {
@@ -35,7 +35,7 @@ fun EffectsScreen() {
     var disposeLog by remember { mutableStateOf("waiting…") }
 
     if (onPdp) {
-        // Reloads whenever productId changes; cancelled if you leave PDP or switch product mid-load.
+        // Recarrega sempre que productId muda; cancelado se sair do PDP ou trocar product no meio do load.
         LaunchedEffect(productId) {
             loadStatus = "loading $productId…"
             delay(800)
@@ -49,16 +49,16 @@ fun EffectsScreen() {
         DisposableEffect(productId) {
             disposeLog = "viewing $productId"
             onDispose {
-                // Runs when leaving PDP or switching to another productId.
+                // Roda ao sair do PDP ou ao trocar para outro productId.
                 disposeLog = "left PDP ($productId)"
             }
         }
     }
 
     TopicDemoScaffold(
-        description = "Product detail: LaunchedEffect(productId) fake-loads the PDP and " +
-            "cancels if you leave or switch products. DisposableEffect logs leave/cleanup. " +
-            "Toggle off = leave composition; switch product = key change.",
+        description = "Product detail: LaunchedEffect(productId) faz fake-load do PDP e " +
+            "cancela se você sair ou trocar de product. DisposableEffect registra leave/cleanup. " +
+            "Toggle off = sair da composition; trocar product = mudança de key.",
     ) {
         Text(loadStatus, style = MaterialTheme.typography.titleMedium)
         Text(disposeLog, style = MaterialTheme.typography.bodyLarge)

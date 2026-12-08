@@ -18,11 +18,11 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point — three phases per frame (can restart earlier ones if needed):
- * 1) Composition: build/update the UI tree (run @Composable).
+ * Ponto de entrevista — três phases por frame (podem reiniciar as anteriores se preciso):
+ * 1) Composition: constrói/atualiza a UI tree (roda @Composable).
  * 2) Layout: measure & place (LayoutModifier / MeasurePolicy).
- * 3) Drawing: issue draw commands (DrawModifier).
- * State reads in layout/draw subscribe those phases without recomposing when possible.
+ * 3) Drawing: emite comandos de draw (DrawModifier).
+ * Reads de State em layout/draw inscrevem essas phases sem recompor quando possível.
  */
 @Composable
 fun PhasesScreen() {
@@ -30,15 +30,15 @@ fun PhasesScreen() {
     val color = if (colorTick % 2 == 0) Color(0xFF1565C0) else Color(0xFF2E7D32)
 
     TopicDemoScaffold(
-        description = "Composition builds the tree, Layout measures/places, Drawing paints. " +
-            "Toggle color: composition updates state; drawBehind runs in the draw phase. " +
-            "The custom layout block runs in the layout phase.",
+        description = "Composition constrói a tree, Layout faz measure/place, Drawing pinta. " +
+            "Toggle da cor: composition atualiza state; drawBehind roda na draw phase. " +
+            "O bloco de layout custom roda na layout phase.",
     ) {
         Text("colorTick = $colorTick", style = MaterialTheme.typography.titleMedium)
         Box(
             modifier = Modifier
                 .layout { measurable, constraints ->
-                    // Layout phase: measure then place.
+                    // Layout phase: measure depois place.
                     val placeable = measurable.measure(constraints)
                     layout(placeable.width, placeable.height) {
                         placeable.place(0, 0)

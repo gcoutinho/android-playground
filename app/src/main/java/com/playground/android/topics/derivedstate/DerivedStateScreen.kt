@@ -18,11 +18,11 @@ import com.playground.android.topics.common.commerce.formatPrice
 import com.playground.android.topics.common.commerce.sampleProducts
 
 /**
- * Interview point: derivedStateOf caches a calculation and only notifies readers when the
- * *result* changes — not on every source write. Use when you derive boolean/threshold UI
- * from high-frequency state (scroll offset, etc.).
+ * Ponto de entrevista: derivedStateOf cacheia um cálculo e só notifica readers quando o
+ * *resultado* muda — não a cada write da source. Use ao derivar UI de boolean/threshold
+ * a partir de state de alta frequência (scroll offset, etc.).
  *
- * Commerce analogy: cart subtotal from line qty — free-shipping badge only flips at threshold.
+ * Analogia de commerce: subtotal do cart a partir da qty da linha — badge de free-shipping só vira no threshold.
  */
 @Composable
 fun DerivedStateScreen() {
@@ -30,8 +30,8 @@ fun DerivedStateScreen() {
     var qty by remember { mutableIntStateOf(1) }
     val freeShippingThresholdCents = 5000
 
-    // Readers of qualifiesForFreeShipping only recompose when the boolean flips,
-    // not on every qty change that stays under/over the threshold.
+    // Readers de qualifiesForFreeShipping só recompoem quando o boolean vira,
+    // não a cada mudança de qty que permanece abaixo/acima do threshold.
     val qualifiesForFreeShipping by remember {
         derivedStateOf { product.priceCents * qty >= freeShippingThresholdCents }
     }
@@ -40,9 +40,9 @@ fun DerivedStateScreen() {
     }
 
     TopicDemoScaffold(
-        description = "Cart line: ${product.name} @ ${product.formatPrice()}. " +
-            "derivedStateOf recalculates when qty changes, but free-shipping only invalidates " +
-            "readers when the boolean flips (threshold ${freeShippingThresholdCents.formatCents()}).",
+        description = "Linha do cart: ${product.name} @ ${product.formatPrice()}. " +
+            "derivedStateOf recalcula quando qty muda, mas free-shipping só invalida " +
+            "readers quando o boolean vira (threshold ${freeShippingThresholdCents.formatCents()}).",
     ) {
         Text("qty = $qty", style = MaterialTheme.typography.titleLarge)
         Text(

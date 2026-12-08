@@ -19,8 +19,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
 /**
- * Interview point: snapshotFlow { } reads Compose state and emits into a Flow whenever
- * those reads change inside a snapshot. Bridge UI state → Flow operators / collectors.
+ * Ponto de entrevista: snapshotFlow { } lê Compose state e emite em um Flow sempre que
+ * essas reads mudam dentro de um snapshot. Ponte UI state → operadores / collectors de Flow.
  */
 @Composable
 fun SnapshotFlowScreen() {
@@ -37,9 +37,9 @@ fun SnapshotFlowScreen() {
     }
 
     TopicDemoScaffold(
-        description = "snapshotFlow turns Compose State reads into Flow emissions. " +
-            "Here we map parity and distinctUntilChanged so the label updates only " +
-            "when even/odd flips.",
+        description = "snapshotFlow transforma Compose State reads em emissões de Flow. " +
+            "Aqui mapeamos paridade e usamos distinctUntilChanged para o label atualizar só " +
+            "quando even/odd vira.",
     ) {
         Text("count = $count", style = MaterialTheme.typography.titleLarge)
         Text("flow saw: $lastEven", style = MaterialTheme.typography.titleMedium)

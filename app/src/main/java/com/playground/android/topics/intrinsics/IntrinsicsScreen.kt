@@ -17,16 +17,16 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point: Intrinsic measurements query children's min/max width/height
- * *before* the final measure pass. Row(Modifier.height(IntrinsicSize.Min)) makes
- * all children share the tallest child's min intrinsic height — classic equal-height divider.
+ * Ponto de entrevista: Intrinsic measurements consultam min/max width/height dos children
+ * *antes* do measure pass final. Row(Modifier.height(IntrinsicSize.Min)) faz
+ * todos os children compartilharem a min intrinsic height do mais alto — clássico divider de altura igual.
  */
 @Composable
 fun IntrinsicsScreen() {
     TopicDemoScaffold(
-        description = "IntrinsicSize.Min on a Row height asks children for min intrinsic " +
-            "height, then measures everyone with that fixed height. The divider stretches " +
-            "to match the taller text without a second layout pass from you.",
+        description = "IntrinsicSize.Min na height de um Row pede a min intrinsic " +
+            "height dos children e depois mede todos com essa height fixa. O divider estica " +
+            "para acompanhar o texto mais alto, sem um segundo layout pass seu.",
     ) {
         Row(
             modifier = Modifier

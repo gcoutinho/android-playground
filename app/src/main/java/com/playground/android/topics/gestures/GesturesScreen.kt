@@ -25,9 +25,9 @@ import com.playground.android.topics.common.TopicDemoScaffold
 import kotlin.math.roundToInt
 
 /**
- * Interview point: pointerInput + detectTapGestures / detectDragGestures participate
- * in the gesture arena. Prefer high-level modifiers (clickable, draggable) when enough;
- * drop to pointerInput for custom multitouch / press timing.
+ * Ponto de entrevista: pointerInput + detectTapGestures / detectDragGestures participam
+ * da gesture arena. Prefira modifiers de alto nível (clickable, draggable) quando bastarem;
+ * desça para pointerInput em multitouch custom / timing de press.
  */
 @Composable
 fun GesturesScreen() {
@@ -35,8 +35,8 @@ fun GesturesScreen() {
     var offset by remember { mutableStateOf(Offset.Zero) }
 
     TopicDemoScaffold(
-        description = "Top box: detectTapGestures (tap / long-press). Bottom: " +
-            "detectDragGestures moves the square. Both use Modifier.pointerInput.",
+        description = "Box de cima: detectTapGestures (tap / long-press). De baixo: " +
+            "detectDragGestures move o quadrado. Ambos usam Modifier.pointerInput.",
     ) {
         Text(lastTap, style = MaterialTheme.typography.titleMedium)
         Box(

@@ -1,8 +1,8 @@
 package com.playground.android.topics.common.commerce
 
 /**
- * Tiny fake catalog shared by commerce-flavored topic demos.
- * Each demo still owns its own local / ViewModel state.
+ * Catálogo fake mínimo compartilhado pelos demos com flavor de commerce.
+ * Cada demo ainda possui seu próprio state local / ViewModel.
  */
 data class Product(
     val id: String,

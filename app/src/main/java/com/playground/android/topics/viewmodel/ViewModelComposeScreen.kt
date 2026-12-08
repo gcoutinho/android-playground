@@ -24,11 +24,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 /**
- * Interview point: viewModel() is scoped to the NavBackStackEntry / Activity / owner
- * and survives configuration change. collectAsStateWithLifecycle stops collecting when
- * the Lifecycle is below minActiveState (default STARTED) — safer than collectAsState.
+ * Ponto de entrevista: viewModel() é scoped ao NavBackStackEntry / Activity / owner
+ * e sobrevive a configuration change. collectAsStateWithLifecycle para de coletar quando
+ * o Lifecycle fica abaixo de minActiveState (default STARTED) — mais seguro que collectAsState.
  *
- * Commerce analogy: product detail screen — load → ready UiState held in the ViewModel.
+ * Analogia de commerce: product detail screen — load → ready UiState no ViewModel.
  */
 sealed interface ProductDetailUiState {
     data object Loading : ProductDetailUiState
@@ -73,9 +73,9 @@ fun ViewModelComposeScreen(vm: ProductDetailViewModel = viewModel()) {
     val uiState by vm.uiState.collectAsStateWithLifecycle()
 
     TopicDemoScaffold(
-        description = "Product detail ViewModel holds load/ready UiState in a StateFlow. " +
-            "viewModel() survives rotation; UI collects with collectAsStateWithLifecycle. " +
-            "Rotate while Ready: product stays without reloading.",
+        description = "O ViewModel de product detail guarda UiState load/ready em um StateFlow. " +
+            "viewModel() sobrevive à rotação; a UI coleta com collectAsStateWithLifecycle. " +
+            "Gire em Ready: o product permanece sem reload.",
     ) {
         when (val state = uiState) {
             ProductDetailUiState.Loading -> {

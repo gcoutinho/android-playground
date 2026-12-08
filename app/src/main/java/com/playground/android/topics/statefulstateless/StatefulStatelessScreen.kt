@@ -15,15 +15,15 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point: expose a stateless overload (parameters) for control/testing,
- * and a stateful convenience wrapper that holds remember { } internally.
- * Pattern: fun Foo(state, onEvent) + fun Foo() { var s by remember…; Foo(s, …) }.
+ * Ponto de entrevista: exponha um overload stateless (parameters) para controle/testes,
+ * e um wrapper stateful de conveniência que guarda remember { } internamente.
+ * Padrão: fun Foo(state, onEvent) + fun Foo() { var s by remember…; Foo(s, …) }.
  */
 @Composable
 fun StatefulStatelessScreen() {
     TopicDemoScaffold(
-        description = "NameBadgeStateful owns its text toggle. NameBadgeStateless " +
-            "takes value + callback — reusable and preview-friendly. Prefer shipping both.",
+        description = "NameBadgeStateful possui seu próprio toggle de texto. NameBadgeStateless " +
+            "recebe value + callback — reutilizável e amigável a preview. Prefira oferecer os dois.",
     ) {
         Text("Stateful wrapper", style = MaterialTheme.typography.labelLarge)
         NameBadgeStateful()
@@ -39,7 +39,7 @@ fun StatefulStatelessScreen() {
 @Composable
 private fun NameBadgeStateful() {
     var on by remember { mutableIntStateOf(0) }
-    // Stateful API delegates to the stateless one.
+    // API stateful delega para a stateless.
     NameBadgeStateless(
         label = if (on % 2 == 0) "Hello" else "World",
         onClick = { on++ },

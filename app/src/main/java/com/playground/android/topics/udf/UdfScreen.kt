@@ -30,13 +30,13 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
- * Interview point — Unidirectional Data Flow:
- * - UiState StateFlow: durable screen state.
- * - Events from UI → ViewModel methods.
- * - One-shot effects (Channel / SharedFlow): snackbars, navigation — not in UiState,
- *   or they replay incorrectly after rotation.
+ * Ponto de entrevista — Unidirectional Data Flow:
+ * - UiState StateFlow: state durável da screen.
+ * - Events da UI → métodos do ViewModel.
+ * - One-shot effects (Channel / SharedFlow): snackbars, navigation — não ficam no UiState,
+ *   ou replayariam de forma errada após rotação.
  *
- * Commerce analogy: cart screen — lines in UiState; “Added …” via Channel.
+ * Analogia de commerce: cart screen — lines no UiState; “Added …” via Channel.
  */
 data class CartUiState(
     val lines: List<CartLine> = emptyList(),
@@ -95,9 +95,9 @@ fun UdfScreen(vm: CartViewModel = viewModel()) {
     }
 
     TopicDemoScaffold(
-        description = "Cart UiState drives the line list and subtotal. Add/Remove are " +
-            "ViewModel events. “Added …” arrives via a Channel one-shot effect — not stored " +
-            "in UiState — so it does not re-fire after rotation.",
+        description = "Cart UiState dirige a lista de lines e o subtotal. Add/Remove são " +
+            "events do ViewModel. “Added …” chega via Channel one-shot effect — não fica " +
+            "no UiState — então não dispara de novo após rotação.",
     ) {
         Text(
             "items=${state.itemCount} · subtotal=${state.subtotalCents.formatCents()}",

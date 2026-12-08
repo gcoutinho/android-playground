@@ -16,17 +16,17 @@ import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
 
 /**
- * Interview point: key(id) { } assigns composition identity. When the key changes,
- * Compose disposes the old group and starts fresh (remember resets). Use when the
- * same call site should represent a different logical entity (selected tab, user id).
+ * Ponto de entrevista: key(id) { } atribui identity de composition. Quando a key muda,
+ * o Compose faz dispose do group antigo e começa de novo (remember reseta). Use quando o
+ * mesmo call site deve representar outra entidade lógica (selected tab, user id).
  */
 @Composable
 fun CompositionKeysScreen() {
     var userId by remember { mutableIntStateOf(1) }
 
     TopicDemoScaffold(
-        description = "UserCard is called from the same place, but key(userId) resets its " +
-            "remembered draft when the id changes. Switch user: draft goes back to empty.",
+        description = "UserCard é chamado do mesmo lugar, mas key(userId) reseta o " +
+            "draft em remember quando o id muda. Troque de user: o draft volta a vazio.",
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { userId = 1 }) { Text("User 1") }

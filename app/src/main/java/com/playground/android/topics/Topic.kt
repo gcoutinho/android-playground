@@ -33,12 +33,12 @@ import com.playground.android.topics.viewmodel.ViewModelComposeScreen
 import com.playground.android.topics.windowinsets.WindowInsetsScreen
 
 /**
- * Registry entry for a playground sample.
+ * Entrada do registry de um sample do playground.
  *
- * Pattern for new topics:
- * 1. Package under `com.playground.android.topics.<name>`
+ * Padrão para novos topics:
+ * 1. Package em `com.playground.android.topics.<name>`
  * 2. Screen composable
- * 3. One entry in [Topics]
+ * 3. Uma entrada em [Topics]
  */
 data class Topic(
     val id: String,
@@ -52,139 +52,139 @@ object Topics {
         Topic(
             id = "remember-saveable",
             title = "remember vs rememberSaveable",
-            summary = "cart qty: slot state vs config-change / process survival",
+            summary = "qty do cart: slot state vs sobrevivência a config-change / process death",
             content = { RememberSaveableScreen() },
         ),
         Topic(
             id = "mutable-state",
             title = "mutableStateOf vs mutableIntStateOf",
-            summary = "cart qty: boxed State vs primitive SnapshotMutable*State",
+            summary = "qty do cart: State boxed vs SnapshotMutable*State primitivo",
             content = { MutableStateScreen() },
         ),
         Topic(
             id = "recomposition-triggers",
             title = "recomposition triggers",
-            summary = "what reads subscribe and what writes schedule work",
+            summary = "quais reads se inscrevem e quais writes agendam trabalho",
             content = { RecompositionTriggersScreen() },
         ),
         Topic(
             id = "derived-state",
             title = "derivedStateOf",
-            summary = "cart subtotal / free-shipping: derive without every-source recomposes",
+            summary = "subtotal / free-shipping do cart: derive sem recompor a cada source",
             content = { DerivedStateScreen() },
         ),
         Topic(
             id = "effects",
             title = "LaunchedEffect vs DisposableEffect",
-            summary = "PDP load + leave cleanup: coroutine effects vs onDispose",
+            summary = "load do PDP + cleanup ao sair: coroutine effects vs onDispose",
             content = { EffectsScreen() },
         ),
         Topic(
             id = "side-effect",
             title = "SideEffect vs rememberUpdatedState",
-            summary = "PDP analytics sync + latest product id in a long-lived effect",
+            summary = "sync de analytics do PDP + product id atual em um effect de longa vida",
             content = { SideEffectScreen() },
         ),
         Topic(
             id = "coroutine-scope",
             title = "rememberCoroutineScope",
-            summary = "add-to-cart snackbar from click scope, cancelled on leave",
+            summary = "snackbar de add-to-cart a partir do click scope, cancelado ao sair",
             content = { RememberCoroutineScopeScreen() },
         ),
         Topic(
             id = "snapshot-flow",
             title = "snapshotFlow",
-            summary = "bridge Compose state reads into a Flow",
+            summary = "ponte de Compose state reads para um Flow",
             content = { SnapshotFlowScreen() },
         ),
         Topic(
             id = "composition-local",
             title = "CompositionLocal",
-            summary = "implicit ambient values and when providers recompose consumers",
+            summary = "valores ambient implícitos e quando providers recompoem consumers",
             content = { CompositionLocalScreen() },
         ),
         Topic(
             id = "modifier-order",
             title = "Modifier order",
-            summary = "measure/layout/draw chain and why order changes behavior",
+            summary = "cadeia measure/layout/draw e por que a ordem muda o comportamento",
             content = { ModifierOrderScreen() },
         ),
         Topic(
             id = "intrinsics",
             title = "intrinsic measurements",
-            summary = "min/max width/height without a full measure pass",
+            summary = "min/max width/height sem um measure pass completo",
             content = { IntrinsicsScreen() },
         ),
         Topic(
             id = "lazy-keys",
             title = "LazyColumn keys & contentType",
-            summary = "catalog headers + products: identity, recycling, scroll restoration",
+            summary = "headers + products do catalog: identity, recycling, scroll restoration",
             content = { LazyKeysScreen() },
         ),
         Topic(
             id = "item-animations",
             title = "item animations",
-            summary = "animateItem / LazyList item placement animation basics",
+            summary = "básicos de animateItem / LazyList item placement animation",
             content = { ItemAnimationsScreen() },
         ),
         Topic(
             id = "state-hoisting",
             title = "state hoisting",
-            summary = "cart owns qty; stateless ProductQtyRow (state down, events up)",
+            summary = "cart possui qty; ProductQtyRow stateless (state down, events up)",
             content = { StateHoistingScreen() },
         ),
         Topic(
             id = "stateful-stateless",
             title = "stateless vs stateful composables",
-            summary = "API design for reusable UI",
+            summary = "design de API para UI reutilizável",
             content = { StatefulStatelessScreen() },
         ),
         Topic(
             id = "stability",
             title = "stability & skippability",
-            summary = "@Stable / @Immutable and when Compose skips",
+            summary = "@Stable / @Immutable e quando o Compose faz skip",
             content = { StabilityScreen() },
         ),
         Topic(
             id = "composable-vs-regular",
             title = "@Composable vs regular functions",
-            summary = "call sites, restart groups, and slot table",
+            summary = "call sites, restart groups e slot table",
             content = { ComposableVsRegularScreen() },
         ),
         Topic(
             id = "phases",
             title = "phases of Compose",
-            summary = "composition, layout, drawing (and when each runs)",
+            summary = "composition, layout, drawing (e quando cada um roda)",
             content = { PhasesScreen() },
         ),
         Topic(
             id = "recomposition-scope",
             title = "recomposition scope",
-            summary = "smallest restartable group that invalidated",
+            summary = "menor restartable group que foi invalidado",
             content = { RecompositionScopeScreen() },
         ),
         Topic(
             id = "composition-keys",
             title = "keys in composition",
-            summary = "key() for identity when the tree structure changes",
+            summary = "key() para identity quando a estrutura da tree muda",
             content = { CompositionKeysScreen() },
         ),
         Topic(
             id = "subcompose-layout",
             title = "SubcomposeLayout",
-            summary = "measure children after using their constraints/size",
+            summary = "measure children depois de usar constraints/size deles",
             content = { SubcomposeLayoutScreen() },
         ),
         Topic(
             id = "graphics-layer",
             title = "graphicsLayer & drawWithContent",
-            summary = "transform/clip without extra layout",
+            summary = "transform/clip sem layout extra",
             content = { GraphicsLayerScreen() },
         ),
         Topic(
             id = "gestures",
             title = "PointerInput & gestures",
-            summary = "detectTapGestures, drag, and gesture arena",
+            summary = "detectTapGestures, drag e gesture arena",
             content = { GesturesScreen() },
         ),
         Topic(
@@ -196,13 +196,13 @@ object Topics {
         Topic(
             id = "window-insets",
             title = "WindowInsets / edge-to-edge",
-            summary = "consuming system bars in Scaffold and custom layouts",
+            summary = "consumir system bars em Scaffold e layouts custom",
             content = { WindowInsetsScreen() },
         ),
         Topic(
             id = "material3",
             title = "Material 3 theming",
-            summary = "ColorScheme, Typography, and dynamic color",
+            summary = "ColorScheme, Typography e dynamic color",
             content = { Material3ThemingScreen() },
         ),
         Topic(
@@ -214,13 +214,13 @@ object Topics {
         Topic(
             id = "viewmodel",
             title = "ViewModel + Compose",
-            summary = "PDP ViewModel: load/ready UiState + collectAsStateWithLifecycle",
+            summary = "PDP ViewModel: UiState load/ready + collectAsStateWithLifecycle",
             content = { ViewModelComposeScreen() },
         ),
         Topic(
             id = "udf",
             title = "UDF with Compose",
-            summary = "cart UiState, add/remove events, Channel “Added …” snackbar",
+            summary = "cart UiState, events add/remove, Channel snackbar “Added …”",
             content = { UdfScreen() },
         ),
         Topic(
