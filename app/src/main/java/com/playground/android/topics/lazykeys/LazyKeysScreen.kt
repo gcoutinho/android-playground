@@ -13,52 +13,79 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
+import com.playground.android.topics.common.commerce.formatPrice
+import com.playground.android.topics.common.commerce.sampleProducts
 
-private data class RowItem(val id: String, val kind: String, val label: String)
+private sealed interface CatalogRow {
+    data class Header(val category: String) : CatalogRow
+    data class ProductRow(val id: String, val name: String, val priceLabel: String) : CatalogRow
+}
 
 /**
  * Interview point:
  * - key: stable identity so items keep state / scroll position when the list reorders.
  * - contentType: helps item reuse pools when multiple item layouts exist.
+ *
+ * Commerce analogy: catalog with category headers + product rows.
  */
 @Composable
 fun LazyKeysScreen() {
     val rows = remember {
-        listOf(
-            RowItem("1", "header", "Section A"),
-            RowItem("2", "body", "Item one"),
-            RowItem("3", "body", "Item two"),
-            RowItem("4", "header", "Section B"),
-            RowItem("5", "body", "Item three"),
-        )
+        sampleProducts
+            .groupBy { it.category }
+            .flatMap { (category, products) ->
+                listOf(CatalogRow.Header(category)) +
+                    products.map {
+                        CatalogRow.ProductRow(it.id, it.name, it.formatPrice())
+                    }
+            }
     }
 
     TopicDemoScaffold(
-        description = "Pass key = stable id so Compose matches items across updates. " +
-            "contentType groups similar layouts for better recycling. Without keys, " +
-            "reorders can reuse the wrong item state.",
+        description = "Product catalog: category headers + product rows. " +
+            "Pass key = stable id so Compose matches items across updates. " +
+            "contentType groups header vs product layouts for better recycling.",
     ) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(max = 280.dp),
+                .heightIn(max = 320.dp),
         ) {
             items(
                 items = rows,
-                key = { it.id },
-                contentType = { it.kind },
+                key = {
+                    when (it) {
+                        is CatalogRow.Header -> "header-${it.category}"
+                        is CatalogRow.ProductRow -> it.id
+                    }
+                },
+                contentType = {
+                    when (it) {
+                        is CatalogRow.Header -> "header"
+                        is CatalogRow.ProductRow -> "product"
+                    }
+                },
             ) { row ->
-                Text(
-                    text = "${row.kind}: ${row.label}",
-                    style = if (row.kind == "header") {
-                        MaterialTheme.typography.titleMedium
-                    } else {
-                        MaterialTheme.typography.bodyLarge
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 10.dp, horizontal = 4.dp),
-                )
+                when (row) {
+                    is CatalogRow.Header -> {
+                        Text(
+                            text = row.category,
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 10.dp, horizontal = 4.dp),
+                        )
+                    }
+                    is CatalogRow.ProductRow -> {
+                        Text(
+                            text = "${row.name} · ${row.priceLabel}",
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 10.dp, horizontal = 4.dp),
+                        )
+                    }
+                }
                 HorizontalDivider()
             }
         }

@@ -10,41 +10,91 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.playground.android.topics.common.TopicDemoScaffold
+import com.playground.android.topics.common.commerce.Product
+import com.playground.android.topics.common.commerce.findProduct
+import com.playground.android.topics.common.commerce.formatPrice
+import com.playground.android.topics.common.commerce.sampleProducts
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 /**
  * Interview point: viewModel() is scoped to the NavBackStackEntry / Activity / owner
  * and survives configuration change. collectAsStateWithLifecycle stops collecting when
  * the Lifecycle is below minActiveState (default STARTED) — safer than collectAsState.
+ *
+ * Commerce analogy: product detail screen — load → ready UiState held in the ViewModel.
  */
-class CounterViewModel : ViewModel() {
-    private val _count = MutableStateFlow(0)
-    val count: StateFlow<Int> = _count.asStateFlow()
+sealed interface ProductDetailUiState {
+    data object Loading : ProductDetailUiState
+    data class Ready(val product: Product) : ProductDetailUiState
+    data class Error(val message: String) : ProductDetailUiState
+}
 
-    fun inc() = _count.update { it + 1 }
+class ProductDetailViewModel : ViewModel() {
+    private val _uiState =
+        MutableStateFlow<ProductDetailUiState>(ProductDetailUiState.Loading)
+    val uiState: StateFlow<ProductDetailUiState> = _uiState.asStateFlow()
 
-    fun reset() {
-        _count.value = 0
+    private var currentId: String = sampleProducts[0].id
+
+    init {
+        load(currentId)
+    }
+
+    fun load(productId: String) {
+        currentId = productId
+        viewModelScope.launch {
+            _uiState.value = ProductDetailUiState.Loading
+            delay(600)
+            val product = findProduct(productId)
+            _uiState.value = if (product != null) {
+                ProductDetailUiState.Ready(product)
+            } else {
+                ProductDetailUiState.Error("Product not found")
+            }
+        }
+    }
+
+    fun nextProduct() {
+        val idx = sampleProducts.indexOfFirst { it.id == currentId }
+        val next = sampleProducts[(idx + 1).coerceAtLeast(0) % sampleProducts.size]
+        load(next.id)
     }
 }
 
 @Composable
-fun ViewModelComposeScreen(vm: CounterViewModel = viewModel()) {
-    val count by vm.count.collectAsStateWithLifecycle()
+fun ViewModelComposeScreen(vm: ProductDetailViewModel = viewModel()) {
+    val uiState by vm.uiState.collectAsStateWithLifecycle()
 
     TopicDemoScaffold(
-        description = "viewModel() returns a store retained across rotation. UI collects " +
-            "StateFlow with collectAsStateWithLifecycle. Rotate the device: count stays.",
+        description = "Product detail ViewModel holds load/ready UiState in a StateFlow. " +
+            "viewModel() survives rotation; UI collects with collectAsStateWithLifecycle. " +
+            "Rotate while Ready: product stays without reloading.",
     ) {
-        Text("ViewModel count = $count", style = MaterialTheme.typography.headlineSmall)
+        when (val state = uiState) {
+            ProductDetailUiState.Loading -> {
+                Text("Loading…", style = MaterialTheme.typography.headlineSmall)
+            }
+            is ProductDetailUiState.Ready -> {
+                Text(state.product.name, style = MaterialTheme.typography.headlineSmall)
+                Text(
+                    state.product.formatPrice(),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+            is ProductDetailUiState.Error -> {
+                Text(state.message, style = MaterialTheme.typography.headlineSmall)
+            }
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = vm::inc) { Text("Inc") }
-            Button(onClick = vm::reset) { Text("Reset") }
+            Button(onClick = vm::nextProduct) { Text("Next product") }
+            Button(onClick = { vm.load(sampleProducts[0].id) }) { Text("Reload first") }
         }
     }
 }

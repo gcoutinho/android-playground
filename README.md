@@ -39,3 +39,5 @@ Navigation stays home → sample only (selection state in `PlaygroundApp`).
 ## Topics
 
 All entries in `Topics.all` (`topics/Topic.kt`) mirror `doc/topics.txt`. Home list in `PlaygroundApp` → sample screen with on-screen description + commented demo.
+
+A **priority subset** of demos uses small commerce toys (product list, PDP, cart qty) instead of counters so the same Compose concepts map to real-world cases. Shared fake catalog: `topics/common/commerce/`. Structure is unchanged — still one concept per screen, not a mini shop app.

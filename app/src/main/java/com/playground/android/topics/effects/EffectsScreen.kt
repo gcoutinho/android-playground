@@ -9,12 +9,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
+import com.playground.android.topics.common.commerce.findProduct
+import com.playground.android.topics.common.commerce.formatPrice
+import com.playground.android.topics.common.commerce.sampleProducts
 import kotlinx.coroutines.delay
 
 /**
@@ -22,42 +24,55 @@ import kotlinx.coroutines.delay
  * - LaunchedEffect(key): starts a coroutine when entering composition / when key changes;
  *   cancelled when leaving or key changes.
  * - DisposableEffect(key): for non-coroutine resources; must return onDispose { }.
+ *
+ * Commerce analogy: PDP — load product when productId changes; clean up when leaving PDP.
  */
 @Composable
 fun EffectsScreen() {
-    var ticks by remember { mutableIntStateOf(0) }
-    var enabled by remember { mutableStateOf(true) }
+    var productId by remember { mutableStateOf(sampleProducts[0].id) }
+    var onPdp by remember { mutableStateOf(true) }
+    var loadStatus by remember { mutableStateOf("idle") }
     var disposeLog by remember { mutableStateOf("waiting…") }
 
-    if (enabled) {
-        // Relaunches whenever [enabled] stays true and we re-enter; Unit key = once per enter.
-        LaunchedEffect(Unit) {
-            ticks = 0
-            while (true) {
-                delay(500)
-                ticks++
+    if (onPdp) {
+        // Reloads whenever productId changes; cancelled if you leave PDP or switch product mid-load.
+        LaunchedEffect(productId) {
+            loadStatus = "loading $productId…"
+            delay(800)
+            val product = findProduct(productId)
+            loadStatus = if (product != null) {
+                "ready: ${product.name} · ${product.formatPrice()}"
+            } else {
+                "not found"
             }
         }
-        DisposableEffect(Unit) {
-            disposeLog = "DisposableEffect active"
+        DisposableEffect(productId) {
+            disposeLog = "viewing $productId"
             onDispose {
-                // Runs when leaving composition (toggle off) or key change.
-                disposeLog = "onDispose ran"
+                // Runs when leaving PDP or switching to another productId.
+                disposeLog = "left PDP ($productId)"
             }
         }
     }
 
     TopicDemoScaffold(
-        description = "LaunchedEffect runs a coroutine tied to composition (and keys). " +
-            "DisposableEffect registers cleanup via onDispose. Toggle off: the ticker " +
-            "stops and onDispose fires.",
+        description = "Product detail: LaunchedEffect(productId) fake-loads the PDP and " +
+            "cancels if you leave or switch products. DisposableEffect logs leave/cleanup. " +
+            "Toggle off = leave composition; switch product = key change.",
     ) {
-        Text("LaunchedEffect ticks = $ticks", style = MaterialTheme.typography.titleLarge)
+        Text(loadStatus, style = MaterialTheme.typography.titleMedium)
         Text(disposeLog, style = MaterialTheme.typography.bodyLarge)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { enabled = !enabled }) {
-                Text(if (enabled) "Leave composition" else "Enter composition")
+            Button(onClick = { onPdp = !onPdp }) {
+                Text(if (onPdp) "Leave PDP" else "Enter PDP")
             }
+            Button(
+                onClick = {
+                    val next = sampleProducts.first { it.id != productId }
+                    productId = next.id
+                },
+                enabled = onPdp,
+            ) { Text("Switch product") }
         }
     }
 }

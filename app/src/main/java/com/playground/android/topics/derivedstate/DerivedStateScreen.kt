@@ -13,31 +13,50 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.dp
 import com.playground.android.topics.common.TopicDemoScaffold
+import com.playground.android.topics.common.commerce.formatCents
+import com.playground.android.topics.common.commerce.formatPrice
+import com.playground.android.topics.common.commerce.sampleProducts
 
 /**
  * Interview point: derivedStateOf caches a calculation and only notifies readers when the
  * *result* changes — not on every source write. Use when you derive boolean/threshold UI
  * from high-frequency state (scroll offset, etc.).
+ *
+ * Commerce analogy: cart subtotal from line qty — free-shipping badge only flips at threshold.
  */
 @Composable
 fun DerivedStateScreen() {
-    var count by remember { mutableIntStateOf(0) }
-    // Readers of isEven only recompose when parity flips, not on every increment.
-    val isEven by remember { derivedStateOf { count % 2 == 0 } }
+    val product = sampleProducts[1] // Pour-Over Kit @ $34.99
+    var qty by remember { mutableIntStateOf(1) }
+    val freeShippingThresholdCents = 5000
+
+    // Readers of qualifiesForFreeShipping only recompose when the boolean flips,
+    // not on every qty change that stays under/over the threshold.
+    val qualifiesForFreeShipping by remember {
+        derivedStateOf { product.priceCents * qty >= freeShippingThresholdCents }
+    }
+    val subtotalCents by remember {
+        derivedStateOf { product.priceCents * qty }
+    }
 
     TopicDemoScaffold(
-        description = "derivedStateOf recalculates when its dependencies change, but only " +
-            "invalidates its readers when the derived value actually changes. Increment: " +
-            "count updates every tap; the even/odd label only when parity flips.",
+        description = "Cart line: ${product.name} @ ${product.formatPrice()}. " +
+            "derivedStateOf recalculates when qty changes, but free-shipping only invalidates " +
+            "readers when the boolean flips (threshold ${freeShippingThresholdCents.formatCents()}).",
     ) {
-        Text("count = $count", style = MaterialTheme.typography.titleLarge)
+        Text("qty = $qty", style = MaterialTheme.typography.titleLarge)
         Text(
-            "isEven (derived) = $isEven",
+            "subtotal = ${subtotalCents.formatCents()}",
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Text(
+            "free shipping (derived) = $qualifiesForFreeShipping",
             style = MaterialTheme.typography.titleLarge,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { count++ }) { Text("Increment") }
-            Button(onClick = { count = 0 }) { Text("Reset") }
+            Button(onClick = { qty++ }) { Text("+ qty") }
+            Button(onClick = { if (qty > 1) qty-- }) { Text("− qty") }
+            Button(onClick = { qty = 1 }) { Text("Reset") }
         }
     }
 }

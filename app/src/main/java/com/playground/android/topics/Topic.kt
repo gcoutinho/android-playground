@@ -52,13 +52,13 @@ object Topics {
         Topic(
             id = "remember-saveable",
             title = "remember vs rememberSaveable",
-            summary = "slot state vs config-change / process survival",
+            summary = "cart qty: slot state vs config-change / process survival",
             content = { RememberSaveableScreen() },
         ),
         Topic(
             id = "mutable-state",
             title = "mutableStateOf vs mutableIntStateOf",
-            summary = "boxed State vs primitive SnapshotMutable*State",
+            summary = "cart qty: boxed State vs primitive SnapshotMutable*State",
             content = { MutableStateScreen() },
         ),
         Topic(
@@ -70,25 +70,25 @@ object Topics {
         Topic(
             id = "derived-state",
             title = "derivedStateOf",
-            summary = "derived reads without recomposing parents on every source change",
+            summary = "cart subtotal / free-shipping: derive without every-source recomposes",
             content = { DerivedStateScreen() },
         ),
         Topic(
             id = "effects",
             title = "LaunchedEffect vs DisposableEffect",
-            summary = "coroutine side effects vs cleanup on leave",
+            summary = "PDP load + leave cleanup: coroutine effects vs onDispose",
             content = { EffectsScreen() },
         ),
         Topic(
             id = "side-effect",
             title = "SideEffect vs rememberUpdatedState",
-            summary = "non-Compose writes and latest value capture in long-lived effects",
+            summary = "PDP analytics sync + latest product id in a long-lived effect",
             content = { SideEffectScreen() },
         ),
         Topic(
             id = "coroutine-scope",
             title = "rememberCoroutineScope",
-            summary = "scoped launch from event handlers, cancelled with leaving composition",
+            summary = "add-to-cart snackbar from click scope, cancelled on leave",
             content = { RememberCoroutineScopeScreen() },
         ),
         Topic(
@@ -118,7 +118,7 @@ object Topics {
         Topic(
             id = "lazy-keys",
             title = "LazyColumn keys & contentType",
-            summary = "identity, recycling, and scroll restoration",
+            summary = "catalog headers + products: identity, recycling, scroll restoration",
             content = { LazyKeysScreen() },
         ),
         Topic(
@@ -130,7 +130,7 @@ object Topics {
         Topic(
             id = "state-hoisting",
             title = "state hoisting",
-            summary = "who owns state and why unidirectional data flow",
+            summary = "cart owns qty; stateless ProductQtyRow (state down, events up)",
             content = { StateHoistingScreen() },
         ),
         Topic(
@@ -208,19 +208,19 @@ object Topics {
         Topic(
             id = "navigation",
             title = "Navigation Compose",
-            summary = "NavHost, routes, back stack, and saved state",
+            summary = "catalog → product detail → cart: NavHost, routes, back stack",
             content = { NavigationComposeScreen() },
         ),
         Topic(
             id = "viewmodel",
             title = "ViewModel + Compose",
-            summary = "viewModel(), collectAsStateWithLifecycle, UI state",
+            summary = "PDP ViewModel: load/ready UiState + collectAsStateWithLifecycle",
             content = { ViewModelComposeScreen() },
         ),
         Topic(
             id = "udf",
             title = "UDF with Compose",
-            summary = "StateFlow/UiState, events, and one-shot effects (Channel)",
+            summary = "cart UiState, add/remove events, Channel “Added …” snackbar",
             content = { UdfScreen() },
         ),
         Topic(
