@@ -38,6 +38,4 @@ Navigation stays home → sample only (selection state in `PlaygroundApp`).
 
 ## Topics
 
-| Topic | Package |
-| --- | --- |
-| Compose state | `com.playground.android.topics.composestate` |
+All entries in `Topics.all` (`topics/Topic.kt`) mirror `doc/topics.txt`. Home list in `PlaygroundApp` → sample screen with on-screen description + commented demo.
