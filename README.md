@@ -1,43 +1,37 @@
-# Android Playground
+# Android Playground — Shop
 
-Samples pequenos de Compose para recapitular topics de Android. Uma Activity, um módulo `:app`, lista home → sample.
+App funcional de commerce (login → catálogo → detalhe → carrinho → checkout) para recapitular
+Compose + Clean Architecture + MVVM. Fake API local; persistência em SharedPreferences.
 
 ## Stack
 
 - Kotlin, Gradle Kotlin DSL, AGP 9.5 (Kotlin built-in)
 - Jetpack Compose + Material 3
-- `minSdk` 26 · `compileSdk` 37.2 · `targetSdk` 36 (target de platform estável)
-- Application id / package root: `com.playground.android`
+- Navigation Compose · ViewModel · StateFlow
+- `minSdk` 26 · `compileSdk` 37.2 · `targetSdk` 36
+- Application id: `com.playground.android`
 
-## Abrir no Android Studio
+## Login demo
 
-1. Android Studio Otter / stable recente com suporte a AGP 9.5
-2. **File → Open** neste diretório (o que tem `settings.gradle.kts`)
-3. Deixe o Gradle sync; instale SDK Platform **37.2** se pedido
-4. Rode a configuração `app` em um emulator ou device (API 26+)
+`demo@shop.com` / `shop123`
 
-JDK 17+ é necessário (o JDK embutido do Studio serve).
+## Arquitetura
 
-## Build pela CLI
-
-```bash
-./gradlew :app:assembleDebug
+```
+presentation/   ViewModels (UDF) + Compose screens + NavHost
+domain/         models · repository interfaces · interactors (use cases)
+data/           FakeShopApi · ShopPreferences · repository impls
+di/             AppContainer (manual DI) via CompositionLocal
 ```
 
-Precisa de `ANDROID_HOME` / `ANDROID_SDK_ROOT` com platform `android-37.2` e Build-Tools 36+.
+Fluxo: UI → ViewModel → Interactor → Repository → FakeApi / SharedPrefs.
 
-## Adicionar um topic
+## Conceitos Compose
 
-Padrão usado por **Compose state**:
+Cada topic de `doc/topics.txt` aparece no fluxo real — ver mapa em `doc/concepts-map.md`.
 
-1. Package `com.playground.android.topics.<name>`
-2. Screen composable nesse package
-3. Registrar um `Topic` em `Topics.all` (`topics/Topic.kt`)
+## Abrir / build
 
-A navigation continua só home → sample (selection state em `PlaygroundApp`).
-
-## Topics
-
-Todas as entradas em `Topics.all` (`topics/Topic.kt`) espelham `doc/topics.txt`. Lista home em `PlaygroundApp` → sample screen com description na tela + demo comentado.
-
-Um **subconjunto prioritário** de demos usa toys pequenos de commerce (product list, PDP, cart qty) em vez de counters, para os mesmos conceitos de Compose mapearem a casos reais. Catálogo fake compartilhado: `topics/common/commerce/`. A estrutura não muda — ainda um conceito por screen, não um mini app de loja.
+1. Android Studio Otter+ · **File → Open** na root
+2. Sync Gradle · rode `app` (API 26+)
+3. CLI: `./gradlew :app:assembleDebug` (precisa `ANDROID_HOME` + platform `android-37.2`)
